@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — Sardam Bazar</title>
+  <link rel="stylesheet" href="../shared/assets.css">
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="profile-page">
+    <div class="container">
+
+      <div class="profile-grid">
+        <section class="profile-card sb-card" id="profileCard">
+          <div class="avatar-row">
+            <div class="avatar" id="avatarBox">
+              <img id="avatarImg" alt="Profile photo" hidden>
+              <span id="avatarLetter">S</span>
+            </div>
+            <div class="profile-meta">
+              <h1 id="profileName">Your name</h1>
+              <p id="profileRole" class="role">Customer</p>
+            </div>
+            <button class="sb-btn sb-btn-primary" id="editBtn"><i class="fa-solid fa-pen"></i> Edit name &amp; photo</button>
+          </div>
+
+          <form id="profileForm" class="form-pane">
+            <div class="form-group">
+              <label>Full name</label>
+              <input class="sb-input" type="text" id="inpName" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input class="sb-input" type="email" id="inpEmail" disabled>
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input class="sb-input" type="tel" id="inpPhone" disabled>
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input class="sb-input" type="text" id="inpLocation" disabled>
+            </div>
+            <div class="form-group">
+              <label>Profile photo</label>
+              <label class="upload-zone" for="photoInput">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span id="uploadLabel">Click to upload a photo</span>
+                <input type="file" id="photoInput" accept="image/*" hidden>
+              </label>
+            </div>
+            <div class="form-actions" id="formActions" hidden>
+              <button type="button" class="sb-btn sb-btn-ghost" id="cancelBtn">Cancel</button>
+              <button type="submit" class="sb-btn sb-btn-primary">Save changes</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="dashboard-card sb-card" id="dashCard">
+          <div class="security-gate-overlay" id="securityGate">
+            <div class="gate-form-box">
+              <div class="lock-icon-circle"><i class="fa-solid fa-shield-halved"></i></div>
+              <h3>Security key required</h3>
+              <p>Enter the seller password you received to view sales data and customer analytics.</p>
+              <form id="gateForm">
+                <input class="sb-input" type="password" id="secretPinInput" placeholder="Enter 4-digit PIN" maxlength="8" required>
+                <button type="submit" class="sb-btn sb-btn-primary" style="width:100%; margin-top: 1rem;"><i class="fa-solid fa-lock-open"></i> Unlock dashboard</button>
+              </form>
+              <p class="gate-hint">Demo: <code>1111</code> for sellers, <code>admin123</code> for admin</p>
+            </div>
+          </div>
+
+          <div class="dashboard-content-secure" id="dashContent">
+            <div class="dash-header">
+              <h3>Sales dashboard</h3>
+              <span class="live-pulse-badge"><span class="pulse-dot"></span> Live</span>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric">
+                <div class="metric-meta"><h5>Total revenue</h5><i class="fa-solid fa-wallet"></i></div>
+                <div class="val" id="metricRevenue">$0</div>
+                <div class="trend">Updated just now</div>
+              </div>
+              <div class="metric">
+                <div class="metric-meta"><h5>Orders</h5><i class="fa-solid fa-boxes-stacked"></i></div>
+                <div class="val" id="metricOrders">0</div>
+                <div class="trend">All-time</div>
+              </div>
+              <div class="metric">
+                <div class="metric-meta"><h5>Units sold</h5><i class="fa-solid fa-cubes"></i></div>
+                <div class="val" id="metricUnits">0</div>
+                <div class="trend">Cumulative</div>
+              </div>
+              <div class="metric">
+                <div class="metric-meta"><h5>Today</h5><i class="fa-solid fa-calendar-day"></i></div>
+                <div class="val" id="metricToday">$0</div>
+                <div class="trend" id="metricTodayDate">—</div>
+              </div>
+            </div>
+
+            <h4 class="sub-title">Recent sales</h4>
+            <div class="table-responsive">
+              <table class="data-table" id="salesTable">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Customer</th>
+                    <th>Qty</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="dash-foot">
+              <button class="sb-btn sb-btn-ghost" id="lockBtn"><i class="fa-solid fa-key"></i> Lock dashboard</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../shared/db.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/util.js"></script>
+  <script src="../shared/shell.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>

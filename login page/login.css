@@ -1,0 +1,52 @@
+/* ============================================================
+   Auth pages — mobile-first.
+   Breakpoints: 600
+   ============================================================ */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+.auth-shell { flex: 1; display: flex; align-items: center; justify-content: center; padding: 1.5rem 1rem; }
+.auth-card {
+  background: var(--surface-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: 1.5rem; width: 100%; max-width: 480px;
+  box-shadow: var(--shadow-lg);
+}
+.auth-head { text-align: center; margin-bottom: 1.25rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.15rem; margin-bottom: 1rem; }
+.brand-mark { background: var(--accent-gradient); color: #fff; padding: 0.2rem 0.5rem; border-radius: 8px; font-size: 0.9rem; }
+.gradient-text { background: var(--text-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.auth-head h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.4rem; }
+.auth-head p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+
+.form-pane { display: flex; flex-direction: column; gap: 0.85rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
+
+.sb-input-wrap { position: relative; }
+.sb-input-wrap .trail {
+  position: absolute; inset-inline-end: 0.5rem; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border-radius: 8px; border: 0; background: transparent;
+  color: var(--text-secondary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.sb-input-wrap .trail:hover { color: var(--accent-primary); background: rgba(99,102,241,0.08); }
+
+.form-row-inline { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; flex-wrap: wrap; gap: 0.4rem; }
+.ck-checkbox { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-secondary); cursor: pointer; }
+.ck-checkbox input { accent-color: var(--accent-primary); }
+.link { color: var(--accent-primary); font-weight: 500; }
+.link:hover { text-decoration: underline; }
+
+.error-msg {
+  background: rgba(239,68,68,0.10); border: 1px solid rgba(239,68,68,0.25);
+  color: var(--danger); padding: 0.6rem 0.8rem; border-radius: 10px; font-size: 0.85rem;
+}
+
+.demo-accounts { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.35rem; }
+.demo-accounts strong { font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.06em; }
+.demo-accounts code { background: var(--bg-secondary); padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.8rem; color: var(--accent-primary); border: 1px solid var(--border-color); word-break: break-all; }
+
+@media (min-width: 600px) {
+  .auth-shell { padding: 2.5rem 1.5rem; }
+  .auth-card { padding: 2.5rem; }
+  .auth-head h1 { font-size: 1.7rem; }
+  .brand { font-size: 1.3rem; }
+  .form-pane { gap: 1.1rem; }
+}

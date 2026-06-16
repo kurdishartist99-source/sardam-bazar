@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — Sardam Bazar</title>
+  <link rel="stylesheet" href="../shared/assets.css">
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-head">
+        <a class="brand" href="../index.html"><span class="brand-mark">SB</span><span>Sardam <span class="gradient-text">Bazar</span></span></a>
+        <h1>Sign in</h1>
+        <p>Sign in to track your orders, save favourites, and check out faster.</p>
+      </div>
+
+      <form id="loginForm" class="form-pane">
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input class="sb-input" type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="sb-input-wrap">
+            <input class="sb-input" type="password" id="password" name="password" required placeholder="••••••••" autocomplete="current-password" minlength="6" style="padding-inline-end: 3rem;">
+            <button type="button" class="trail" id="togglePassword" aria-label="Show password" title="Show password">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-row-inline">
+          <label class="ck-checkbox">
+            <input type="checkbox" id="remember" name="remember"> Remember me
+          </label>
+          <a class="link" href="#" id="forgotLink">Forgot password?</a>
+        </div>
+        <button class="sb-btn sb-btn-primary" type="submit" style="width:100%; padding: 0.95rem;">Sign in</button>
+        <div id="loginError" class="error-msg" style="display:none"></div>
+      </form>
+
+      <div class="demo-accounts">
+        <strong>Demo accounts</strong>
+        <code>admin@sardam.shop / admin123</code>
+        <code>sony@sardam.shop / 1111 (seller)</code>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../shared/db.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/util.js"></script>
+  <script src="../shared/shell.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

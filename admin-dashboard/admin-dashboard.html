@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Sardam Bazar</title>
+  <link rel="stylesheet" href="../shared/assets.css">
+  <link rel="stylesheet" href="admin-dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="admin-page">
+    <div class="container">
+
+      <header class="admin-head">
+        <div>
+          <h1>Admin control center</h1>
+          <p>Manage products, customers, sellers, and analytics across Sardam Bazar.</p>
+        </div>
+        <div class="admin-actions">
+          <button class="sb-btn sb-btn-ghost" id="downloadSalesBtn"><i class="fa-solid fa-file-csv"></i> Download sales CSV</button>
+          <button class="sb-btn sb-btn-ghost" id="downloadProductsBtn"><i class="fa-solid fa-box"></i> Download products CSV</button>
+          <button class="sb-btn sb-btn-primary" id="newProductBtn"><i class="fa-solid fa-plus"></i> Post new product</button>
+        </div>
+      </header>
+
+      <section class="kpi-row">
+        <div class="kpi"><div class="kpi-meta"><h5>Total revenue</h5><i class="fa-solid fa-wallet"></i></div><div class="val" id="kpiRevenue">$0</div></div>
+        <div class="kpi"><div class="kpi-meta"><h5>Orders</h5><i class="fa-solid fa-receipt"></i></div><div class="val" id="kpiOrders">0</div></div>
+        <div class="kpi"><div class="kpi-meta"><h5>Customers</h5><i class="fa-solid fa-users"></i></div><div class="val" id="kpiCustomers">0</div></div>
+        <div class="kpi"><div class="kpi-meta"><h5>Sellers</h5><i class="fa-solid fa-store"></i></div><div class="val" id="kpiSellers">0</div></div>
+        <div class="kpi"><div class="kpi-meta"><h5>Products</h5><i class="fa-solid fa-boxes-stacked"></i></div><div class="val" id="kpiProducts">0</div></div>
+      </section>
+
+      <section class="admin-grid">
+        <article class="admin-card sb-card">
+          <div class="card-head">
+            <h3>Sales trend</h3>
+            <span class="sb-pill">Last 7 days</span>
+          </div>
+          <canvas id="salesChart" height="120"></canvas>
+        </article>
+        <article class="admin-card sb-card">
+          <div class="card-head"><h3>Top sellers</h3></div>
+          <div id="topSellers"></div>
+        </article>
+      </section>
+
+      <section class="admin-card sb-card">
+        <div class="tabs">
+          <button class="tab active" data-tab="sales">Sales</button>
+          <button class="tab" data-tab="products">Products</button>
+          <button class="tab" data-tab="customers">Customers</button>
+          <button class="tab" data-tab="sellers">Sellers</button>
+        </div>
+
+        <div class="tab-panel" id="tab-sales">
+          <div class="table-responsive">
+            <table class="data-table" id="salesTable">
+              <thead><tr>
+                <th>Order</th><th>Product</th><th>Seller</th><th>Customer</th>
+                <th>Qty</th><th>Amount</th><th>Date</th><th>Status</th><th></th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="tab-products">
+          <div class="toolbar">
+            <input class="sb-input" id="prodSearch" placeholder="Search products…">
+            <button class="sb-btn sb-btn-primary" id="addProductBtn"><i class="fa-solid fa-plus"></i> New product</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="productsTable">
+              <thead><tr>
+                <th>Image</th><th>Name</th><th>Seller</th><th>Category</th>
+                <th>Price</th><th>Admin link</th><th></th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="tab-customers">
+          <div class="toolbar">
+            <input class="sb-input" id="custSearch" placeholder="Search customers…">
+            <button class="sb-btn sb-btn-primary" id="addCustomerBtn"><i class="fa-solid fa-user-plus"></i> Add customer</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="customersTable">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Location</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="tab-sellers">
+          <div class="toolbar">
+            <input class="sb-input" id="sellerSearch" placeholder="Search sellers…">
+            <button class="sb-btn sb-btn-primary" id="addSellerBtn"><i class="fa-solid fa-store"></i> Add seller</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="sellersTable">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Location</th><th>Unique PIN</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../shared/db.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/util.js"></script>
+  <script src="../shared/shell.js"></script>
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

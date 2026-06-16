@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — Sardam Bazar</title>
+  <link rel="stylesheet" href="../shared/assets.css">
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container cart-page">
+    <h1 class="cart-title">
+      <span>Shopping</span>
+      <span class="gradient-text">Cart</span>
+    </h1>
+
+    <div class="cart-layout">
+      <div class="cart-items" id="cartItems"></div>
+      <aside class="cart-summary" id="cartSummary">
+        <h3>Order Summary</h3>
+        <div class="shipping-tracker" id="shippingTrackerBox">
+          <div class="tracker-text" id="trackerText">Calculating free shipping…</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="trackerBar"></div></div>
+        </div>
+        <div id="summaryRows"></div>
+        <a href="../info-costmer/info-costmer.html" class="btn-primary-wide" id="checkoutBtn">Proceed to checkout</a>
+        <a href="../index.html" class="btn-ghost-wide" id="continue-shopping">Continue shopping</a>
+      </aside>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../shared/db.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/util.js"></script>
+  <script src="../shared/shell.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>

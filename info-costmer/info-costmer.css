@@ -1,0 +1,78 @@
+/* ============================================================
+   Checkout form — mobile-first.
+   Breakpoints: 600 / 700
+   ============================================================ */
+.form-card {
+  width: 100%; max-width: 920px; margin: 1.25rem auto; padding: 1.25rem;
+  background: var(--surface-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  animation: fadeUp 0.5s ease;
+}
+.form-card header { text-align: center; margin-bottom: 1.5rem; }
+.form-card header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.4rem; }
+.form-card header h1 span { background: var(--text-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.form-card header p { color: var(--text-secondary); font-size: 0.9rem; }
+
+#checkoutForm { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.section-title { grid-column: 1 / -1; font-size: 1rem; font-weight: 700; color: var(--accent-primary); margin-top: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color); }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label { font-size: 0.85rem; font-weight: 600; }
+.input-wrapper { position: relative; }
+.input-wrapper i { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+[dir="rtl"] .input-wrapper i { left: auto; right: 0.85rem; }
+.input-wrapper input, .no-icon, select, textarea {
+  width: 100%; max-width: 100%; border: 1px solid var(--border-color);
+  background: var(--bg-primary); color: var(--text-primary);
+  border-radius: 12px; padding: 0.75rem 0.85rem 0.75rem 2.6rem; font-size: 0.95rem;
+  transition: var(--transition-smooth); outline: 0;
+}
+[dir="rtl"] .input-wrapper input { padding: 0.75rem 2.6rem 0.75rem 0.85rem; }
+.no-icon { padding-left: 0.85rem; padding-right: 0.85rem; }
+textarea { resize: vertical; min-height: 100px; }
+input:focus, select:focus, textarea:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.15); }
+input:hover, select:hover, textarea:hover { border-color: var(--accent-primary); }
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='%236366f1' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5 8 12l6.5-6.5' stroke='%236366f1' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.85rem center; background-size: 12px; padding-right: 2.4rem; }
+
+#placeOrderBtn {
+  grid-column: 1 / -1; margin-top: 0.85rem; border: 0;
+  background: var(--accent-gradient); color: #fff; font-size: 1rem; font-weight: 700;
+  padding: 0.9rem; border-radius: 14px; cursor: pointer;
+  box-shadow: 0 12px 28px rgba(99,102,241,0.30); transition: var(--transition-smooth);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  width: 100%; max-width: 100%;
+}
+#placeOrderBtn:hover { transform: translateY(-2px); box-shadow: 0 18px 32px rgba(99,102,241,0.40); }
+
+#order-summary {
+  grid-column: 1 / -1; background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: 12px; padding: 1rem;
+}
+#order-summary .line { display: flex; justify-content: space-between; padding: 0.4rem 0; font-size: 0.88rem; }
+#order-summary .total-line { border-top: 1px solid var(--border-color); margin-top: 0.5rem; padding-top: 0.6rem; font-weight: 800; }
+
+#successBox { display: none; text-align: center; padding: 2rem 1.25rem; }
+#successBox i { font-size: 3rem; color: var(--success); margin-bottom: 1rem; }
+#successBox h2 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+#successBox p { color: var(--text-secondary); }
+
+[data-theme="dark"] .form-card { background: rgba(30,41,59,0.85); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+[data-theme="dark"] .input-wrapper input, [data-theme="dark"] .no-icon { background: rgba(15,23,42,0.6); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ----- Breakpoints (mobile-first) ----- */
+
+@media (min-width: 600px) {
+  .form-card { padding: 1.75rem; margin: 2rem 1.25rem; }
+  .form-card header h1 { font-size: 1.9rem; }
+  #checkoutForm { gap: 1.1rem; }
+}
+
+@media (min-width: 700px) {
+  .form-card { padding: 2.5rem; margin: 2.5rem 1.5rem; }
+  .form-card header h1 { font-size: 2.2rem; }
+  #checkoutForm { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  #placeOrderBtn { padding: 1rem; }
+  #successBox { padding: 2.5rem 1.25rem; }
+  #successBox h2 { font-size: 1.8rem; }
+}

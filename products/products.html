@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details — Sardam Bazar</title>
+    <link rel="stylesheet" href="../shared/assets.css">
+    <link rel="stylesheet" href="products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <main class="container product-detail">
+        <div class="product-wrapper">
+            <div class="product-image-block">
+                <div class="main-image-frame"><img id="detail-img" src="" alt="Product Image"></div>
+                <div class="thumbs-row" id="detail-thumbs"></div>
+            </div>
+
+            <div class="product-info">
+                <div class="breadcrumb">
+                    <a href="../index.html" data-i18n="nav.home">Home</a> /
+                    <span id="detail-category">Category</span> /
+                    <span id="detail-name-bread">Product</span>
+                </div>
+
+                <h1 id="detail-name">Product Name</h1>
+
+                <div class="price-tag">
+                    <span id="detail-price">$0.00</span>
+                    <span id="detail-old-price" class="old-price">$0.00</span>
+                </div>
+
+                <p id="detail-desc" class="description">Loading description…</p>
+
+                <div class="info-grid">
+                    <div><strong>Seller</strong><span id="detail-seller">—</span></div>
+                    <div><strong>Rating</strong><span id="detail-rating">—</span></div>
+                    <div><strong>Free shipping</strong><span id="detail-shipping">—</span></div>
+                    <div><strong>Listed</strong><span id="detail-date">—</span></div>
+                </div>
+
+                <div id="admin-secret-link" hidden style="margin-top: 1rem; padding: 0.8rem 1rem; background: rgba(168,85,247,0.10); border: 1px dashed rgba(168,85,247,0.45); border-radius: 12px; font-size: 0.88rem;">
+                    <strong><i class="fa-solid fa-shield-halved"></i> Admin-only resource:</strong>
+                    <a id="admin-secret-link-a" href="#" target="_blank" rel="noopener">Open</a>
+                </div>
+
+                <div class="actions-row">
+                    <button class="btn-action btn-copy" id="copy-btn">
+                        <i class="fa-regular fa-copy"></i> Copy info
+                    </button>
+                    <button class="btn-action btn-download" id="download-btn">
+                        <i class="fa-solid fa-download"></i> Download image
+                    </button>
+                </div>
+
+              <a href="../info-costmer/info-costmer.html">    <button class="btn-cart" id="add-to-cart-btn">
+                    <i class="fa-solid fa-cart-plus"></i> Add to cart
+                </button></a>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../shared/db.js"></script>
+    <script src="../shared/i18n.js"></script>
+    <script src="../shared/util.js"></script>
+    <script src="../shared/shell.js"></script>
+    <script src="products.js"></script>
+</body>
+</html>
